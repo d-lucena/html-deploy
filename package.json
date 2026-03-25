@@ -1,0 +1,19 @@
+{
+  "name": "html-deploy",
+  "version": "1.0.0",
+  "description": "Share password-protected HTML pages with optional password-in-link",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "dev:vercel": "vercel dev"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "bcryptjs": "^3.0.3",
+    "nanoid": "^5.1.7"
+  },
+  "devDependencies": {
+    "express": "^5.2.1"
+  }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Page — HTML Deploy</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container view-container">
+    <header>
+      <a href="/" class="logo-link"><h1>HTML Deploy</h1></a>
+    </header>
+
+    <!-- Password Prompt (Mode A) -->
+    <section id="password-prompt" class="hidden">
+      <div class="view-card">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <h2>This page is password protected</h2>
+        <p>Enter the password to view the content.</p>
+        <form id="password-form">
+          <div class="form-group">
+            <input type="password" id="view-password" placeholder="Password" autocomplete="off" required>
+          </div>
+          <p id="password-error" class="error hidden">Incorrect password. Please try again.</p>
+          <button type="submit" class="btn btn-primary" id="unlock-btn">Unlock</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <section id="view-loading" class="hidden">
+      <div class="view-card">
+        <div class="spinner"></div>
+        <p>Decrypting...</p>
+      </div>
+    </section>
+
+    <!-- Error -->
+    <section id="view-error" class="hidden">
+      <div class="view-card">
+        <h2>Unable to view page</h2>
+        <p id="error-message">This page may have expired or the link is invalid.</p>
+        <a href="/" class="btn btn-secondary">Go home</a>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <section id="view-content" class="hidden">
+      <iframe id="content-frame" sandbox="allow-scripts"></iframe>
+    </section>
+  </div>
+
+  <script src="/js/crypto.js"></script>
+  <script src="/js/view.js"></script>
+</body>
+</html>

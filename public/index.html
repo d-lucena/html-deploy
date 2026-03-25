@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Deploy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">HTML Deploy</a>
+      <a href="#upload" class="nav-cta">Upload</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="upload">
+    <div class="hero-inner">
+      <h1>Put an HTML file behind a password</h1>
+      <p class="hero-sub">
+        Upload your file, pick a password, and get a shareable link.
+      </p>
+
+      <div class="upload-card">
+        <div id="upload-step-1">
+          <div id="drop-zone" class="drop-zone">
+            <div class="drop-zone-content">
+              <p class="drop-zone-text">Drop an HTML file here, or <label class="drop-zone-link" for="file-input">choose a file</label></p>
+              <input type="file" id="file-input" accept=".html,.htm" hidden>
+              <span class="drop-zone-hint">Max 2 MB</span>
+            </div>
+          </div>
+
+          <div id="file-info" class="file-info hidden">
+            <div class="file-info-left">
+              <span id="file-name"></span>
+              <span id="file-size"></span>
+            </div>
+            <button id="clear-file" class="btn-icon" title="Remove">&times;</button>
+          </div>
+        </div>
+
+        <section id="preview-section" class="hidden">
+          <div class="section-header">
+            <span class="upload-label">Preview</span>
+            <button id="toggle-preview" class="btn btn-small">Hide</button>
+          </div>
+          <div id="preview-container" class="preview-container">
+            <iframe id="preview-frame" sandbox="allow-scripts"></iframe>
+          </div>
+        </section>
+
+        <section id="password-section" class="hidden">
+          <div class="password-row">
+            <input type="text" id="slug-input" placeholder="Page name (optional)" autocomplete="off" spellcheck="false">
+            <input type="password" id="password-input" placeholder="Password" autocomplete="off">
+            <button id="generate-btn" class="btn btn-primary" disabled>Deploy</button>
+          </div>
+          <p class="slug-hint" id="slug-hint"></p>
+        </section>
+
+        <section id="result-section" class="hidden">
+          <p class="result-done">Your page is live.</p>
+
+          <div class="result-block">
+            <span class="upload-label">Short link</span>
+            <div class="link-result">
+              <input type="text" id="result-url-short" readonly>
+              <button class="btn copy-btn" data-target="result-url-short">Copy</button>
+            </div>
+            <div class="password-display">
+              Password: <code id="result-password"></code>
+              <button class="btn btn-small copy-btn" data-target="result-password">Copy</button>
+            </div>
+          </div>
+
+          <div class="result-block">
+            <span class="upload-label">Direct link <span class="label-aside">password baked in</span></span>
+            <div class="link-result">
+              <input type="text" id="result-url-full" readonly>
+              <button class="btn copy-btn" data-target="result-url-full">Copy</button>
+            </div>
+          </div>
+
+          <p id="copy-feedback" class="feedback hidden">Copied</p>
+          <p class="expire-note">Expires in 30 days</p>
+          <button id="new-upload-btn" class="btn btn-full">Upload another</button>
+        </section>
+
+        <div id="loading" class="loading hidden">
+          <div class="spinner"></div>
+          <p>Encrypting...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-block">
+          <h2>You get two links for every upload</h2>
+          <div class="modes-grid">
+            <div class="mode-card">
+              <h3>Short link + password</h3>
+              <p>Give someone the link and tell them the password through a different channel.</p>
+              <div class="mode-example">
+                <code>yoursite.com/view/abc123</code>
+                <span class="mode-example-label">+ password sent separately</span>
+              </div>
+            </div>
+            <div class="mode-card">
+              <h3>Direct link</h3>
+              <p>The encryption key lives in the URL fragment. One link, nothing else needed.</p>
+              <div class="mode-example">
+                <code>yoursite.com/view/abc123#kR9xLm...</code>
+              </div>
+            </div>
+          </div>
+          <p class="modes-footnote">
+            URL fragments (the part after #) are never sent to the server.
+            Search engines don't index them either.
+          </p>
+        </div>
+        <div class="about-block">
+          <h2>How it works</h2>
+          <p>Encryption happens in your browser before anything is uploaded.
+             The server stores ciphertext it can't read. Pages expire after 30 days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="my-pages-section" id="my-pages-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="upload-label">Your pages</span>
+        <button id="clear-all-pages" class="btn btn-small btn-danger hidden">Clear</button>
+      </div>
+      <div id="my-pages-list" class="my-pages-list">
+        <p class="empty-state">Nothing here yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="section-inner">
+      <p>All encryption runs in your browser. The server only stores ciphertext.</p>
+    </div>
+  </footer>
+
+  <script src="/js/crypto.js"></script>
+  <script src="/js/upload.js"></script>
+</body>
+</html>
